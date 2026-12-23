@@ -1,726 +1,100 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>TD System Reference — Love Church Broadcast</title>
-<link rel="stylesheet" href="https://use.typekit.net/swt1bff.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --charcoal:#1A1A1A;
-    --panel:#242424;
-    --panel-alt:#2B2B2B;
-    --pink:#E6007E;
-    --white:#FFFFFF;
-    --muted:#9A9A9A;
-    --line:#3A3A3A;
-    --yellow:#E8C547;
-    --black-btn:#111111;
-    --blue:#3E8EDE;
-    --purple:#8E5CD9;
-    --teal:#2FBFA0;
-    --font: "neue-haas-grotesk-display", Archivo, Arial, Helvetica, sans-serif;
-  }
-  *{box-sizing:border-box;}
-  html,body{margin:0;padding:0;background:var(--charcoal);color:var(--white);font-family:var(--font);}
-  body{display:flex;min-height:100vh;}
-
-  /* ---------- Sidebar ---------- */
-  .sidebar{
-    width:230px;flex-shrink:0;background:#141414;border-right:1px solid var(--line);
-    padding:22px 0;position:sticky;top:0;height:100vh;overflow-y:auto;
-  }
-  .brand{padding:0 20px 20px 20px;border-bottom:1px solid var(--line);margin-bottom:14px;}
-  .brand .mark{color:var(--pink);font-weight:800;font-size:11px;letter-spacing:0.08em;}
-  .brand h1{font-size:17px;margin:6px 0 2px 0;font-weight:700;line-height:1.25;}
-  .brand p{font-size:12px;color:var(--muted);margin:0;}
-
-  nav.tabs{display:flex;flex-direction:column;padding:0 10px;gap:2px;}
-  nav.tabs button{
-    text-align:left;background:transparent;border:none;color:var(--muted);
-    font-family:var(--font);font-size:14.5px;font-weight:600;padding:11px 12px;border-radius:6px;
-    cursor:pointer;transition:background .15s ease,color .15s ease;
-  }
-  nav.tabs button:hover{background:var(--panel);color:var(--white);}
-  nav.tabs button.active{background:var(--pink);color:var(--white);}
-
-  .sidebar-foot{padding:16px 20px 0 20px;margin-top:16px;border-top:1px solid var(--line);}
-  .sidebar-foot p{font-size:11px;color:var(--muted);line-height:1.5;margin:0;}
-
-  /* ---------- Main ---------- */
-  main{flex:1;padding:34px 44px 60px 44px;max-width:1180px;}
-  .view{display:none;}
-  .view.active{display:block;animation:fade .25s ease;}
-  @keyframes fade{from{opacity:0;transform:translateY(4px);}to{opacity:1;transform:none;}}
-
-  h2.pagetitle{font-size:26px;margin:0 0 4px 0;font-weight:800;}
-  p.subtitle{color:var(--muted);font-size:14.5px;margin:0 0 26px 0;}
-
-  .search{
-    width:100%;max-width:420px;background:var(--panel);border:1px solid var(--line);
-    color:var(--white);font-family:var(--font);font-size:14px;padding:10px 14px;border-radius:7px;
-    margin-bottom:22px;
-  }
-  .search::placeholder{color:var(--muted);}
-  .search:focus{outline:none;border-color:var(--pink);}
-
-  section.block{margin-bottom:30px;}
-  h3.blocktitle{
-    font-size:14px;text-transform:uppercase;letter-spacing:.04em;color:var(--pink);
-    font-weight:700;margin:0 0 10px 0;padding-bottom:8px;border-bottom:1px solid var(--line);
-  }
-
-  table{width:100%;border-collapse:collapse;font-size:14px;background:var(--panel);border-radius:8px;overflow:hidden;}
-  thead th{
-    background:var(--panel-alt);color:var(--muted);text-align:left;font-weight:700;
-    font-size:12px;text-transform:uppercase;letter-spacing:.03em;padding:10px 12px;border-bottom:1px solid var(--line);
-  }
-  tbody td{padding:10px 12px;border-bottom:1px solid var(--line);color:var(--white);}
-  tbody tr:last-child td{border-bottom:none;}
-  tbody tr:hover td{background:#2E2E2E;}
-  tr.hidden-row{display:none;}
-
-  .note{
-    background:rgba(230,0,126,0.08);border:1px solid rgba(230,0,126,0.4);border-radius:7px;
-    padding:12px 16px;font-size:13.5px;color:var(--white);margin-top:14px;line-height:1.5;
-  }
-  .note b{color:var(--pink);}
-
-  /* ---------- Overview ---------- */
-  .flow-strip{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:18px 0 8px 0;}
-  .flow-node{
-    background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px 18px;
-    font-weight:700;font-size:14.5px;min-width:120px;text-align:center;
-  }
-  .flow-arrow{color:var(--pink);font-size:20px;font-weight:700;}
-  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:8px;}
-  .card{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:16px;cursor:pointer;transition:border-color .15s;}
-  .card:hover{border-color:var(--pink);}
-  .card h4{margin:0 0 6px 0;font-size:15px;}
-  .card p{margin:0;color:var(--muted);font-size:13px;line-height:1.5;}
-
-  /* ---------- Panel Map ---------- */
-  .panel-wrap{display:flex;gap:32px;flex-wrap:wrap;align-items:flex-start;}
-  .panel-grid{display:grid;grid-template-columns:repeat(10,52px);gap:6px;}
-  .pbtn{
-    width:52px;height:44px;border-radius:5px;display:flex;align-items:center;justify-content:center;
-    font-weight:800;font-size:13px;color:#111;cursor:pointer;border:2px solid transparent;
-    transition:transform .1s ease, border-color .1s ease;user-select:none;
-  }
-  .pbtn:hover{transform:translateY(-2px);}
-  .pbtn.selected{border-color:var(--white);}
-  .pbtn.empty{background:#2B2B2B;color:#555;cursor:default;}
-  .pbtn.empty:hover{transform:none;}
-  .c-yellow{background:var(--yellow);}
-  .c-black{background:#3d3d3d;color:#fff;}
-  .c-blue{background:var(--blue);color:#fff;}
-  .c-purple{background:var(--purple);color:#fff;}
-  .c-teal{background:var(--teal);color:#08221c;}
-  .c-tbd{background:#4a4a4a;color:#fff;border:1px dashed #9A9A9A;}
-  .panel-legend{font-size:11px;color:var(--muted);margin-top:10px;}
-  .shift-label{grid-column:1/-1;font-size:11px;color:var(--muted);margin:14px 0 2px 0;text-transform:uppercase;letter-spacing:.04em;}
-
-  .detail-card{
-    background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:20px;min-width:260px;flex:1;
-    max-width:360px;
-  }
-  .detail-card h4{margin:0 0 4px 0;font-size:19px;}
-  .detail-card .tag{display:inline-block;background:var(--pink);color:#fff;font-size:11px;font-weight:700;
-    padding:2px 8px;border-radius:20px;margin-bottom:12px;}
-  .detail-row{display:flex;justify-content:space-between;font-size:13.5px;padding:7px 0;border-bottom:1px solid var(--line);}
-  .detail-row span:first-child{color:var(--muted);}
-  .detail-row:last-child{border-bottom:none;}
-  .detail-empty{color:var(--muted);font-size:13.5px;line-height:1.6;}
-
-  /* ---------- Macro simulator ---------- */
-  .macro-list{display:flex;flex-direction:column;gap:8px;margin-bottom:20px;}
-  .macro-pick{
-    background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:13px 16px;
-    display:flex;justify-content:space-between;align-items:center;cursor:pointer;
-  }
-  .macro-pick:hover{border-color:var(--pink);}
-  .macro-pick.active{border-color:var(--pink);background:#2E1B25;}
-  .macro-pick .num{
-    background:var(--pink);color:#fff;font-weight:800;font-size:13px;width:28px;height:28px;border-radius:50%;
-    display:flex;align-items:center;justify-content:center;margin-right:12px;
-  }
-  .macro-pick-left{display:flex;align-items:center;}
-  .macro-pick-type{font-size:12px;color:var(--muted);}
-
-  .sim{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:22px;}
-  .sim h4{margin:0 0 4px 0;font-size:18px;}
-  .sim p.desc{color:var(--muted);font-size:13.5px;margin:0 0 18px 0;}
-  .sim-steps{display:flex;flex-direction:column;gap:10px;margin-bottom:18px;}
-  .sim-step{
-    display:flex;gap:14px;align-items:flex-start;padding:12px 14px;border-radius:8px;
-    background:var(--panel-alt);border:1px solid var(--line);opacity:0.35;transition:opacity .2s, border-color .2s;
-  }
-  .sim-step.revealed{opacity:1;border-color:var(--pink);}
-  .sim-step .step-num{
-    background:#3d3d3d;color:#fff;font-weight:800;font-size:12px;min-width:24px;height:24px;border-radius:50%;
-    display:flex;align-items:center;justify-content:center;
-  }
-  .sim-step.revealed .step-num{background:var(--pink);}
-  .sim-step .step-text{font-size:14px;line-height:1.4;}
-  .sim-btn{
-    background:var(--pink);color:#fff;border:none;font-family:var(--font);font-weight:700;font-size:14px;
-    padding:11px 22px;border-radius:7px;cursor:pointer;
-  }
-  .sim-btn:disabled{background:#4a4a4a;cursor:default;}
-  .sim-btn.flash{animation:flash 0.9s infinite;}
-  @keyframes flash{0%,100%{box-shadow:0 0 0 0 rgba(230,0,126,0.6);}50%{box-shadow:0 0 0 8px rgba(230,0,126,0);}}
-  .sim-reset{background:transparent;border:1px solid var(--line);color:var(--muted);font-family:var(--font);
-    font-size:13px;padding:10px 16px;border-radius:7px;cursor:pointer;margin-left:10px;}
-  .sim-reset:hover{color:var(--white);border-color:var(--white);}
-  .sim-controls{display:flex;align-items:center;}
-
-  /* ---------- Accordion (Reference Guide) ---------- */
-  .acc-item{border:1px solid var(--line);border-radius:9px;margin-bottom:10px;overflow:hidden;background:var(--panel);}
-  .acc-head{
-    padding:15px 18px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;
-    font-weight:700;font-size:15.5px;
-  }
-  .acc-head:hover{background:var(--panel-alt);}
-  .acc-head .chev{color:var(--pink);font-size:14px;transition:transform .2s;}
-  .acc-item.open .chev{transform:rotate(90deg);}
-  .acc-body{max-height:0;overflow:hidden;transition:max-height .3s ease;padding:0 18px;}
-  .acc-item.open .acc-body{max-height:3000px;padding:0 18px 18px 18px;}
-  .acc-body h5{color:var(--pink);font-size:13.5px;text-transform:uppercase;letter-spacing:.03em;margin:16px 0 6px 0;}
-  .acc-body h5:first-child{margin-top:2px;}
-  .acc-body p{font-size:14.5px;line-height:1.65;color:#E9E9E9;margin:0 0 10px 0;}
-  .acc-body ul{margin:0 0 10px 0;padding-left:20px;}
-  .acc-body li{font-size:14.5px;line-height:1.6;color:#E9E9E9;margin-bottom:6px;}
-  .acc-body table{margin:10px 0 14px 0;}
-
-  @media (max-width:820px){
-    body{flex-direction:column;}
-    .sidebar{width:100%;height:auto;position:relative;}
-    nav.tabs{flex-direction:row;flex-wrap:wrap;}
-    main{padding:24px;}
-    .panel-grid{grid-template-columns:repeat(5,52px);}
-  }
-</style>
-</head>
-<body>
-
-<aside class="sidebar">
-  <div class="brand">
-    <div class="mark">LOVE CHURCH BROADCAST</div>
-    <h1>TD System Reference</h1>
-    <p>VideoHub · Constellation · Panel</p>
-  </div>
-  <nav class="tabs">
-    <button data-view="overview" class="active">Overview</button>
-    <button data-view="signal">Signal Flow</button>
-    <button data-view="panel">Panel Map</button>
-    <button data-view="keyers">M/E &amp; Keyers</button>
-    <button data-view="macros">Macros</button>
-    <button data-view="guide">Reference Guide</button>
-  </nav>
-  <div class="sidebar-foot">
-    <p>For new TDs and any broadcast producer stepping into the seat. Companion to the printed quick sheets.</p>
-  </div>
-</aside>
-
-<main>
-
-  <!-- ================= OVERVIEW ================= -->
-  <div class="view active" id="view-overview">
-    <h2 class="pagetitle">System Overview</h2>
-    <p class="subtitle">The big picture, before you get into any single panel or table.</p>
-
-    <div class="flow-strip">
-      <div class="flow-node">Sources</div>
-      <div class="flow-arrow">→</div>
-      <div class="flow-node">VideoHub</div>
-      <div class="flow-arrow">→</div>
-      <div class="flow-node">Constellation</div>
-      <div class="flow-arrow">→</div>
-      <div class="flow-node">Aux Outs</div>
-      <div class="flow-arrow">→</div>
-      <div class="flow-node">Hub</div>
-      <div class="flow-arrow">→</div>
-      <div class="flow-node">Destinations</div>
-    </div>
-
-    <section class="block">
-      <h3 class="blocktitle">Jump to a section</h3>
-      <div class="cards">
-        <div class="card" data-goto="signal"><h4>Signal Flow</h4><p>Every source and destination — Hub In/Out, Constellation In, and where each M/E's program feed ends up.</p></div>
-        <div class="card" data-goto="panel"><h4>Panel Map</h4><p>Click through the actual button layout on the 2 M/E Advanced Panel 20.</p></div>
-        <div class="card" data-goto="keyers"><h4>M/E &amp; Keyers</h4><p>What each of the 4 M/Es does, and how its USKs and DSKs are built.</p></div>
-        <div class="card" data-goto="macros"><h4>Macros</h4><p>Step through each macro's press sequence, including the flash-ready cue.</p></div>
-        <div class="card" data-goto="guide"><h4>Reference Guide</h4><p>The "why" behind the design — for training and troubleshooting.</p></div>
-      </div>
-    </section>
-
-    <section class="block">
-      <h3 class="blocktitle">Why this setup exists</h3>
-      <p style="color:#E9E9E9;font-size:14.5px;line-height:1.65;max-width:760px;">Running a modern broadcast/IMAG production means the same camera and content feeds need to go multiple places at once. Rather than wiring each source directly to each destination, this system uses a routing hub as a central patch bay and a switcher to do all the creative decision-making — cuts, keys, transitions — before sending finished feeds back out to wherever they need to go.</p>
-    </section>
-  </div>
-
-  <!-- ================= SIGNAL FLOW ================= -->
-  <div class="view" id="view-signal">
-    <h2 class="pagetitle">Signal Flow Quick Sheet</h2>
-    <p class="subtitle">Sources → VideoHub → Constellation → Outputs → Hub → Destinations</p>
-    <input class="search" type="text" placeholder="Search sources, cables, destinations…" oninput="filterTables('view-signal', this.value)">
-
-    <section class="block">
-      <h3 class="blocktitle">Camera &amp; Source Inputs</h3>
-      <table><thead><tr><th>Source</th><th>Hub In</th><th>Hub Out</th><th>Constellation In</th><th>Cable</th></tr></thead>
-      <tbody>
-        <tr><td>Cam 1</td><td>1</td><td>1</td><td>1</td><td>1511</td></tr>
-        <tr><td>Cam 2</td><td>2</td><td>2</td><td>2</td><td>1512</td></tr>
-        <tr><td>Cam 3</td><td>3</td><td>3</td><td>3</td><td>1513</td></tr>
-        <tr><td>Cam 4</td><td>4</td><td>4</td><td>4</td><td>1915</td></tr>
-        <tr><td>Cam 5</td><td>5</td><td>5</td><td>5</td><td>1526</td></tr>
-        <tr><td>Cam 6</td><td>6</td><td>6</td><td>6</td><td>1515</td></tr>
-        <tr><td>Cam 7</td><td>7</td><td>7</td><td>7</td><td>1527</td></tr>
-        <tr><td>Cam 8–10</td><td>8–10</td><td>8–10</td><td>8–10</td><td>TBD</td></tr>
-        <tr><td>LED L / LED R (FOH ProP)</td><td>11 / 12</td><td>11 / 12</td><td>11 / 12</td><td>1420 / 1421</td></tr>
-        <tr><td>BProP Base</td><td>13</td><td>13</td><td>13</td><td>1918</td></tr>
-        <tr><td>BProP Alpha</td><td>14</td><td>14</td><td>14</td><td>1919</td></tr>
-        <tr><td>Confidence Monitor 1 / 2</td><td>15 / 16</td><td>15 / 16</td><td>15 / 16</td><td>1529 / 1528</td></tr>
-        <tr><td>Lobby TV feed (from Constellation Aux 20)</td><td>25</td><td>19</td><td>n/a (output only)</td><td>1426</td></tr>
-        <tr><td>Spare</td><td>26–40</td><td>29–40</td><td>23–40</td><td>—</td></tr>
-      </tbody></table>
-    </section>
-
-    <section class="block">
-      <h3 class="blocktitle">Outputs — all ATEM outputs are technically Aux outputs</h3>
-      <table><thead><tr><th>Aux Out</th><th>Signal</th><th>Hub In</th><th>Hub Out</th><th>Destination</th><th>Cable</th></tr></thead>
-      <tbody>
-        <tr><td>1</td><td>M/E 1 PGM</td><td>17</td><td>17</td><td>Broadcast Monitor</td><td>1419</td></tr>
-        <tr><td>1</td><td>M/E 1 PGM</td><td>17</td><td>18</td><td>Resi Encoder</td><td>—</td></tr>
-        <tr><td>2</td><td>M/E 2 PGM</td><td>18</td><td>—</td><td>No external destination currently</td><td>—</td></tr>
-        <tr><td>3</td><td>M/E 3 PGM</td><td>19</td><td>20</td><td>Novastar (LED L)</td><td>—</td></tr>
-        <tr><td>4</td><td>M/E 4 PGM</td><td>20</td><td>21</td><td>Novastar (LED R)</td><td>—</td></tr>
-        <tr><td>5</td><td>Cam 1 control</td><td>—</td><td>—</td><td>Auditorium 1</td><td>1411</td></tr>
-        <tr><td>6</td><td>Cam 2 control</td><td>—</td><td>—</td><td>Auditorium 2</td><td>1412</td></tr>
-        <tr><td>7</td><td>Cam 3 control</td><td>—</td><td>—</td><td>Auditorium 3</td><td>1413</td></tr>
-        <tr><td>8–14</td><td>Cam 4–10 control</td><td>—</td><td>—</td><td>TBD</td><td>TBD</td></tr>
-        <tr><td>15</td><td>Broadcast PGM</td><td>—</td><td>—</td><td>Direct loop to Constellation SDI In 17</td><td>—</td></tr>
-        <tr><td>16</td><td>Clean Feed 1</td><td>—</td><td>—</td><td>Direct loop to Constellation SDI In 18</td><td>—</td></tr>
-        <tr><td>17</td><td>IMAG Source</td><td>—</td><td>—</td><td>Direct loop to Constellation SDI In 19 (fill for M/E 3 USK 1 and M/E 4 USK 1)</td><td>—</td></tr>
-        <tr><td>18</td><td>Clean Feed 1</td><td>—</td><td>—</td><td>Hyperdeck 1</td><td>—</td></tr>
-        <tr><td>19</td><td>Broadcast PGM</td><td>—</td><td>—</td><td>Hyperdeck 2</td><td>—</td></tr>
-        <tr><td>20</td><td>Lobby TV feed</td><td>25</td><td>19</td><td>Lobby TVs (one feed — Environments 12x12 fans out to 4 displays)</td><td>1426</td></tr>
-        <tr><td>21–24</td><td>Spare</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
-      </tbody></table>
-      <div class="note"><b>Note:</b> Aux 20 (Lobby TV feed) defaults to M/E 1 PGM but can be switched from the panel to show something different from Broadcast.</div>
-    </section>
-
-    <section class="block">
-      <h3 class="blocktitle">Multiviews — dedicated switcher outputs, not on the Aux bus</h3>
-      <table><thead><tr><th>Multiview</th><th>Hub In</th><th>Hub Out</th><th>Destination</th><th>Cable</th></tr></thead>
-      <tbody>
-        <tr><td>MV1</td><td>21</td><td>23</td><td>Broadcast Multiview Display 1</td><td>1408</td></tr>
-        <tr><td>MV2</td><td>22</td><td>24</td><td>Broadcast Multiview Display 2</td><td>1409</td></tr>
-        <tr><td>MV3</td><td>23</td><td>22</td><td>Broadcast Audio</td><td>1410</td></tr>
-        <tr><td>MV3</td><td>23</td><td>25</td><td>Lighting / Service Production</td><td>1427</td></tr>
-        <tr><td>MV4</td><td>24</td><td>27</td><td>Reserved — future use</td><td>—</td></tr>
-        <tr><td>MV4</td><td>24</td><td>28</td><td>Greenroom</td><td>1423</td></tr>
-      </tbody></table>
-    </section>
-
-    <section class="block">
-      <h3 class="blocktitle">Direct Constellation Inputs — bypass the Hub</h3>
-      <table><thead><tr><th>Signal</th><th>SDI In</th><th>Panel Button</th><th>Cable</th><th>Notes</th></tr></thead>
-      <tbody>
-        <tr><td>Broadcast PGM</td><td>17</td><td>n/a</td><td>—</td><td>Loop back from Aux 15</td></tr>
-        <tr><td>Clean Feed 1</td><td>18</td><td>n/a</td><td>—</td><td>Loop back from Aux 16</td></tr>
-        <tr><td>IMAG Source</td><td>19</td><td>n/a</td><td>—</td><td>Loop back from Aux 17 — change what Aux 17 shows from the panel to change what goes to IMAG</td></tr>
-        <tr><td>Aux Stage</td><td>20</td><td>21</td><td>1516</td><td>Temporary test line for a laptop at the front of the stage</td></tr>
-        <tr><td>Hyperdeck 1</td><td>21</td><td>22</td><td>—</td><td></td></tr>
-        <tr><td>Hyperdeck 2</td><td>22</td><td>23</td><td>—</td><td></td></tr>
-      </tbody></table>
-      <div class="note"><b>Note:</b> None of these pass through the VideoHub. Broadcast PGM, Clean Feed 1, and IMAG Source are dedicated Constellation outputs looped directly back into Constellation inputs.</div>
-    </section>
-
-    <section class="block">
-      <h3 class="blocktitle">Spare Capacity</h3>
-      <table><thead><tr><th>Location</th><th>Range</th><th>Count</th><th>Notes</th></tr></thead>
-      <tbody>
-        <tr><td>Hub Inputs</td><td>26–40</td><td>15 spare</td><td>25 is now the Lobby TV feed</td></tr>
-        <tr><td>Hub Outputs</td><td>29–40</td><td>13 spare</td><td>27 occupied by MV4 (reserved)</td></tr>
-        <tr><td>Constellation Inputs</td><td>23–40</td><td>18 spare</td><td>Room beyond the 22 now in use</td></tr>
-        <tr><td>Constellation Aux Outputs</td><td>21–24</td><td>4 spare</td><td>All ATEM outputs are technically Aux outputs</td></tr>
-      </tbody></table>
-    </section>
-  </div>
-
-  <!-- ================= PANEL MAP ================= -->
-  <div class="view" id="view-panel">
-    <h2 class="pagetitle">Panel Map</h2>
-    <p class="subtitle">2 M/E Advanced Panel 20 — click a button to see its full routing</p>
-
-    <div class="panel-wrap">
-      <div>
-        <div class="panel-grid" id="panel-grid"></div>
-        <div class="shift-label">Shift layer (buttons 21–40 — hold Shift key right of bus)</div>
-        <div class="panel-grid" id="panel-grid-shift"></div>
-        <p class="panel-legend">Colors match the physical button caps on the panel. Dashed gray = cap color not yet recorded.</p>
-      </div>
-      <div class="detail-card" id="panel-detail">
-        <div class="detail-empty">Click any button on the panel to see what it does — routing, cable, and any linked macro.</div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ================= M/E & KEYERS ================= -->
-  <div class="view" id="view-keyers">
-    <h2 class="pagetitle">M/E &amp; Keyer Quick Sheet</h2>
-    <p class="subtitle">What each M/E does, and how its keys are built</p>
-    <input class="search" type="text" placeholder="Search keys, sources, functions…" oninput="filterTables('view-keyers', this.value)">
-
-    <section class="block">
-      <h3 class="blocktitle">M/E 1 — Broadcast Program (this is what airs) — Upstream Keyers</h3>
-      <table><thead><tr><th>Key</th><th>Type</th><th>Source</th><th>Function</th></tr></thead>
-      <tbody>
-        <tr><td>USK 1</td><td>DVE</td><td>BProP Alpha</td><td>Lower third slides up from bottom</td></tr>
-        <tr><td>USK 2</td><td>DVE</td><td>Cam 2</td><td>Sidebar — camera slides over to make room</td></tr>
-        <tr><td>USK 3</td><td>DVE</td><td>BProP Alpha</td><td>Sidebar graphic slides in</td></tr>
-        <tr><td>USK 4</td><td>Luma Key</td><td>BProP Base + BProP Alpha</td><td>Lower third fade in (separate look from USK 1) — tied to Macro 6</td></tr>
-      </tbody></table>
-    </section>
-
-    <section class="block">
-      <h3 class="blocktitle">M/E 1 — Downstream Keyers (DSK)</h3>
-      <table><thead><tr><th>Key</th><th>Type</th><th>Source</th><th>Function</th></tr></thead>
-      <tbody>
-        <tr><td>DSK 1</td><td>Luma Key</td><td>BProP Alpha</td><td>Downstream overlay, independent of USK stack</td></tr>
-        <tr><td>DSK 2</td><td>Luma Key*</td><td>Media Player 1</td><td>Mimics DSK 1 — overlay from Media Player 1</td></tr>
-        <tr><td>DSK 3</td><td>Luma Key*</td><td>Media Player 2</td><td>Mimics DSK 1 — overlay from Media Player 2</td></tr>
-        <tr><td>DSK 4</td><td>Luma Key*</td><td>Media Player 3</td><td>Mimics DSK 1 — overlay from Media Player 3</td></tr>
-      </tbody></table>
-      <div class="note"><b>Note:</b> *DSK 2–4 key type is assumed to match DSK 1 (Luma) — not yet confirmed. DSKs sit downstream of the USK stack, on top of everything else on M/E 1.</div>
-    </section>
-
-    <section class="block">
-      <h3 class="blocktitle">M/E 2 — Available (reclaimed)</h3>
-      <table><thead><tr><th>Key</th><th>Type</th><th>Source</th><th>Function</th></tr></thead>
-      <tbody><tr><td>—</td><td>—</td><td>—</td><td>Reclaimed — currently unassigned. No longer feeds the LED walls.</td></tr></tbody></table>
-    </section>
-
-    <section class="block">
-      <h3 class="blocktitle">M/E 3 — LED Wall (Left)</h3>
-      <table><thead><tr><th>Key</th><th>Type</th><th>Source</th><th>Function</th></tr></thead>
-      <tbody>
-        <tr><td>USK 1</td><td>DVE</td><td>IMAG Source (SDI In 19)</td><td>Centered IMAG — left half of split image</td></tr>
-        <tr><td>USK 2</td><td>DVE</td><td>Live / manual choice</td><td>Movable PIP box, manually positioned</td></tr>
-      </tbody></table>
-    </section>
-
-    <section class="block">
-      <h3 class="blocktitle">M/E 4 — LED Wall (Right)</h3>
-      <table><thead><tr><th>Key</th><th>Type</th><th>Source</th><th>Function</th></tr></thead>
-      <tbody>
-        <tr><td>USK 1</td><td>DVE</td><td>IMAG Source (SDI In 19)</td><td>Centered IMAG — right half of split image</td></tr>
-        <tr><td>USK 2</td><td>DVE</td><td>Live / manual choice</td><td>Movable PIP box, manually positioned</td></tr>
-      </tbody></table>
-      <div class="note"><b>Note:</b> M/E 3 USK 1 and M/E 4 USK 1 are always used together via Macro 1 (IMAG) — they split ONE centered image across both LED wall halves. What appears is whatever Aux 17 (IMAG Source) is set to; change it from the panel.</div>
-    </section>
-  </div>
-
-  <!-- ================= MACROS ================= -->
-  <div class="view" id="view-macros">
-    <h2 class="pagetitle">Macro Simulator</h2>
-    <p class="subtitle">Pick a macro, then press through its sequence just like on the panel</p>
-
-    <div class="macro-list" id="macro-list"></div>
-
-    <div class="sim" id="sim-panel"></div>
-
-    <div class="note" style="margin-top:20px;"><b>Note:</b> For step-sequence macros, the macro button on the panel will FLASH when it's ready for the next press. Wait for the flash before pressing again — pressing early can interrupt the sequence.</div>
-  </div>
-
-  <!-- ================= REFERENCE GUIDE ================= -->
-  <div class="view" id="view-guide">
-    <h2 class="pagetitle">TD System Reference Guide</h2>
-    <p class="subtitle">The "why" behind the design — for training and troubleshooting</p>
-    <div id="accordion"></div>
-  </div>
-
-</main>
-
+:root{--bg:#0d0d0e;--panel:#17171a;--panel2:#1f1f23;--line:#2c2c31;--cream:#EEE4D3;--muted:#A39584;--pink:#F0238D}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--cream);font-family:"neue-haas-grotesk-display","Neue Haas Grotesk Display","Inter","Helvetica Neue",Arial,sans-serif;font-size:16px;line-height:1.45}
+header{padding:32px 24px 22px;border-bottom:1px solid var(--line);background:radial-gradient(ellipse at 85% 0%,rgba(240,35,141,.18),transparent 55%),var(--bg)}
+header .kick{font-size:12px;letter-spacing:.14em;font-weight:600;color:var(--muted)}
+header h1{margin:8px 0 10px;font-size:clamp(36px,7vw,68px);line-height:.92;letter-spacing:-.03em;text-transform:uppercase;font-weight:800}
+header .meta{font-size:13px;color:var(--muted)}
+.pill{display:inline-block;background:var(--pink);color:#fff;border-radius:20px;padding:3px 11px;font-size:11px;font-weight:700;letter-spacing:.1em;margin-right:6px}
+.pill.live::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#fff;margin-right:6px;vertical-align:1px;animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.25}}
+nav{position:sticky;top:0;z-index:5;background:rgba(13,13,14,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);display:flex;gap:4px;overflow-x:auto;padding:10px 16px}
+nav button{flex:none;border:1px solid transparent;background:none;font:inherit;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:7px 13px;border-radius:20px;cursor:pointer;color:var(--muted)}
+nav button:hover{color:var(--cream);border-color:var(--line)}
+nav button.on{background:var(--pink);color:#fff}
+main{max-width:1100px;margin:0 auto;padding:26px 16px 60px}
+section{display:none}section.on{display:block}
+h2{font-size:26px;text-transform:uppercase;letter-spacing:-.01em;border-top:1px solid var(--line);padding-top:14px;margin:30px 0 12px}
+section h2:first-child{margin-top:0;border-top:0;padding-top:0}
+h3{font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin:24px 0 8px;color:var(--muted)}
+p{color:#d9d0c1}
+.lead{color:var(--pink);font-size:18px;font-weight:600;max-width:760px}
+.wrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;margin-bottom:14px}
+table{width:100%;border-collapse:collapse;font-size:14px;background:var(--panel)}
+th{background:var(--panel2);color:var(--muted);text-align:left;font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:9px 11px;border-bottom:1px solid var(--line)}
+td{padding:9px 11px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+tr:hover td{background:#1c1c20}
+td:first-child{font-weight:700;color:#fff;white-space:nowrap}
+.panel{display:grid;grid-template-columns:repeat(10,1fr);gap:7px;margin:6px 0 4px;background:#0a0a0b;border:1px solid var(--line);border-radius:12px;padding:12px}
+.btn{aspect-ratio:1;border-radius:7px;border:1px solid #000;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:10px;font-weight:700;line-height:1.1;cursor:pointer;padding:3px;box-shadow:0 0 12px -2px var(--glow,transparent),inset 0 1px 0 rgba(255,255,255,.25);transition:transform .1s}
+.btn:hover{transform:translateY(-1px)}
+.btn small{font-size:9px;font-weight:500;opacity:.8}
+.btn.empty{background:#1a1a1d!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.05);color:#555!important}
+.btn.unk{border:1px dashed #777;color:#EEE4D3!important;box-shadow:none}
+.btn.sel{outline:2px solid var(--pink);outline-offset:3px}
+.detail{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--pink);border-radius:8px;padding:12px 14px;margin:12px 0;min-height:46px;font-size:14px}
+.detail b{color:var(--pink)}
+.check{padding:0}
+.check li{margin:0;list-style:none;border-bottom:1px solid var(--line);padding:10px 4px}
+.check label{cursor:pointer;display:flex;gap:10px;align-items:flex-start}
+.check input{accent-color:var(--pink);transform:scale(1.25);margin-top:4px}
+.check input:checked+span{color:var(--muted);text-decoration:line-through}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--pink);border-radius:8px;padding:14px;cursor:pointer;color:#d9d0c1;font-size:14px}
+.card:hover{background:var(--panel2)}
+.card b{display:block;text-transform:uppercase;letter-spacing:.06em;color:var(--cream);margin-bottom:4px}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-weight:700;font-size:13px;letter-spacing:.04em;text-transform:uppercase}
+.flow span{background:var(--panel2);border:1px solid var(--line);padding:7px 11px;border-radius:6px}
+.flow i{color:var(--pink);font-style:normal}
+footer{text-align:center;font-size:11px;letter-spacing:.12em;padding:22px;border-top:1px solid var(--line);color:var(--muted);text-transform:uppercase}
+@media(max-width:640px){.panel{grid-template-columns:repeat(5,1fr)}}
+</style></head><body>
+<header><div class="kick">LOVE CHURCH BROADCAST · ELKHORN SOUTH</div>
+<h1>TD System<br>Reference</h1>
+<div class="meta"><span class="pill live" id="livepill">LIVE</span> <span id="updated">Loading…</span></div></header>
+<nav id="nav"></nav>
+<main id="main"></main>
+<footer>#TALLY · How LCES is set up right now. General switching skills live in the TD Training Workbook.</footer>
 <script>
-/* ---------------- Tab switching ---------------- */
-const tabButtons = document.querySelectorAll('nav.tabs button');
-function showView(name){
-  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
-  document.getElementById('view-'+name).classList.add('active');
-  tabButtons.forEach(b=>b.classList.toggle('active', b.dataset.view===name));
-  window.scrollTo(0,0);
+const SHEET_ID="1c3sqmK_mWOFLCrZqcDsjOw1Pz6q5kiabRKpG_3H3B5M";
+const TABS=["Info","Panel","Macros","MEs","Keys","Screens","Inputs","Aux","Multiviews","Hub40 In","Hub40 Out","Hub12 In","Hub12 Out","Cameras","Checklists","Open Items"];
+const FALLBACK={"Info": [["Field", "Value"], ["Title", "LCES Broadcast System Guide"], ["Last updated", "2026-12-22"], ["Updated by", "Jozef A. Kuehn"], ["How this works", "Edit any tab. The TD System Reference site reads this sheet each time it opens, so changes show up there right away. Keep the header row (row 1) of every tab as is; add or remove rows below it."], ["Training workbook", "General switching skills are in the TD Training Workbook. This sheet is only how LCES is set up right now."]], "Panel": [["Layer", "Button", "Source", "Cap color", "Notes"], ["Primary", "1", "Cam 1", "Yellow", ""], ["Primary", "2", "Cam 2", "Yellow", ""], ["Primary", "3", "Cam 3", "Yellow", ""], ["Primary", "4", "Cam 4", "Yellow", ""], ["Primary", "5", "Cam 5", "Yellow", ""], ["Primary", "6", "Cam 6", "Yellow", ""], ["Primary", "7", "", "", ""], ["Primary", "8", "", "", ""], ["Primary", "9", "Cam 7", "Yellow", ""], ["Primary", "10", "", "", ""], ["Primary", "11", "FOH LED L", "Dark", ""], ["Primary", "12", "FOH LED R", "Dark", ""], ["Primary", "13", "BProP Alpha", "Blue", ""], ["Primary", "14", "Black", "Purple", ""], ["Primary", "15", "Media Player 1", "Teal", ""], ["Primary", "16", "Media Player 2", "Teal", ""], ["Primary", "17", "Color Bars", "Purple", ""], ["Primary", "18", "Clean PGM", "Red label", "M/E 1 row only (M/E 2 program). Empty on the M/E 2 row."], ["Primary", "19", "Clean Feed 1", "Blue", ""], ["Primary", "20", "Broadcast PGM", "Blue", ""], ["Shift", "21", "Aux Stage (SDI In 20)", "Not recorded", "To confirm"], ["Shift", "22", "HyperDeck 1 (SDI In 21)", "Not recorded", "To confirm"], ["Shift", "23", "HyperDeck 2 (SDI In 22)", "Not recorded", "To confirm"], ["Shift", "24", "SuperSource 1", "Teal", "To confirm"], ["Shift", "25", "SuperSource 2", "Teal", "To confirm"], ["Shift", "26-40", "Unassigned", "", ""]], "Macros": [["Page", "Button", "Macro", "Type", "What it does"], ["1", "1-6", "IMAG 1-6", "Single press", "Sets the IMAG Source to Cam 1-6"], ["1", "11", "Center Full IMAG", "Toggle", "Turns M/E 3 USK 2 + M/E 4 USK 2 on/off: IMAG on the entire floor-to-ceiling center wall, cropped/masked"], ["1", "12", "Center IMAG", "Toggle", "Turns M/E 3 USK 3 on/off: the 16:9 clean feed on the top part of the center wall"], ["1", "13", "Side Screens", "Toggle", "Turns both side screens on/off (M/E 3 USK 1 + M/E 4 USK 1)"], ["1", "14", "Left Screen", "Toggle", "Turns the left side screen on/off (M/E 3 USK 1)"], ["1", "15", "Right Screen", "Toggle", "Turns the right side screen on/off (M/E 4 USK 1)"], ["1", "17", "IMAG Reset", "Single press", "Returns the IMAG Source to Clean PGM (M/E 2 program)"], ["1", "18", "All Screen Reset", "Single press", "Returns every screen to the IMAG Source"], ["2 (Shift)", "21-26", "Left 1-6", "Single press", "Sets the left side screen key (M/E 3 USK 1) source to Cam 1-6"], ["2 (Shift)", "31-36", "Right 1-6", "Single press", "Sets the right side screen key (M/E 4 USK 1) source to Cam 1-6"]], "MEs": [["M/E", "Job", "Output", "Goes to", "Panel row"], ["M/E 1", "Broadcast feed: takes Clean PGM (M/E 2) as its background and adds the graphics overlay. This is what airs.", "Aux 1", "Broadcast Monitor 1, Resi encoder, lobby (via Aux 20)", "Top row"], ["M/E 2", "Clean M/E with no graphics. TDs punch cameras here. Still being built out.", "Aux 2", "Used as a source on M/E 1 (Clean PGM)", "Bottom row"], ["M/E 3", "LED wall, left half", "Aux 3", "NovaStar SDI 1 (via stage box)", ""], ["M/E 4", "LED wall, right half", "Aux 4", "NovaStar SDI 2 (via stage box)", ""]], "Keys": [["M/E", "Key", "Type", "Source", "What it does"], ["M/E 1", "Lower third", "", "", "Not configured yet"], ["M/E 1", "Sidebar", "", "", "Not configured yet"], ["M/E 3", "USK 1", "DVE", "Camera (Left 1-6)", "Left side screen"], ["M/E 3", "USK 2", "DVE", "IMAG Source", "Full center wall, left half"], ["M/E 3", "USK 3", "DVE", "IMAG Source", "Center top section (16:9)"], ["M/E 4", "USK 1", "DVE", "Camera (Right 1-6)", "Right side screen"], ["M/E 4", "USK 2", "DVE", "IMAG Source", "Full center wall, right half"], ["All", "DSK", "", "", "Not in use"]], "Screens": [["Screen", "Key", "Source", "Turned on by", "Source set by"], ["Left side screen", "M/E 3 USK 1", "A camera", "Left Screen or Side Screens", "Left 1-6"], ["Right side screen", "M/E 4 USK 1", "A camera", "Right Screen or Side Screens", "Right 1-6"], ["Center, full wall (floor to ceiling, cropped/masked)", "M/E 3 USK 2 + M/E 4 USK 2", "IMAG Source", "Center Full IMAG", "IMAG 1-6 / IMAG Reset"], ["Center, top section (16:9 clean feed)", "M/E 3 USK 3", "IMAG Source", "Center IMAG", "IMAG 1-6 / IMAG Reset"]], "Inputs": [["SDI In", "Source", "Comes from"], ["1", "Cam 1", "Hub Out 1"], ["2", "Cam 2", "Hub Out 2"], ["3", "Cam 3", "Hub Out 3"], ["4", "Cam 4", "Hub Out 4"], ["5", "Cam 5", "Hub Out 5"], ["6", "Cam 6", "Hub Out 6"], ["7", "Cam 7", "Hub Out 7"], ["8-10", "Cam 8-10 (future)", "Hub Out 8-10"], ["11", "LED L (FOH ProPresenter)", "Hub Out 11"], ["12", "LED R (FOH ProPresenter)", "Hub Out 12"], ["13", "BProP Base", "Hub Out 13"], ["14", "BProP Alpha", "Hub Out 14"], ["15", "Confidence Monitor 1", "Hub Out 15"], ["16", "Confidence Monitor 2", "Hub Out 16"], ["17", "Broadcast PGM", "Loop-back from Aux 15"], ["18", "Clean Feed 1", "Loop-back from Aux 16"], ["19", "IMAG Source", "Loop-back from Aux 17"], ["20", "Aux Stage", "Direct from stage (temporary laptop line, cable 1516)"], ["21", "HyperDeck 1", "HyperDeck playback"], ["22", "HyperDeck 2", "HyperDeck playback"], ["23-40", "Open", ""]], "Aux": [["Aux", "Carries", "Goes to", "Cable"], ["1", "M/E 1 PGM", "Hub In 17", ""], ["2", "M/E 2 PGM", "Hub In 18 (no destination yet)", ""], ["3", "M/E 3 PGM", "Hub In 19", ""], ["4", "M/E 4 PGM", "Hub In 20", ""], ["5", "Cam 1 control", "Camera 1", "1411"], ["6", "Cam 2 control", "Camera 2", "1412"], ["7", "Cam 3 control", "Camera 3", "1413"], ["8-14", "Cam 4-10 control", "Not built yet", ""], ["15", "Broadcast PGM", "SDI In 17 (loop-back)", ""], ["16", "Clean Feed 1", "SDI In 18 (loop-back)", ""], ["17", "IMAG Source", "SDI In 19 (loop-back). Normally follows Clean PGM; IMAG 1-6 change it.", ""], ["18", "Clean Feed 1", "HyperDeck 1 (record)", ""], ["19", "Broadcast PGM", "HyperDeck 2 (record)", ""], ["20", "Lobby TVs", "Hub In 25. Normally follows M/E 1 PGM; can be switched separately.", ""], ["21-24", "Open", "", ""]], "Multiviews": [["MV", "Hub In", "Hub Out", "Destination", "Cable"], ["MV1", "21", "23", "Broadcast Multiview Display 1", "1408"], ["MV1", "21", "27", "ATEM Mini ISO 1", "Direct patch (unnumbered)"], ["MV2", "22", "24", "Broadcast Multiview Display 2", "1409"], ["MV2", "22", "28", "ATEM Mini ISO 2", "Direct patch (unnumbered)"], ["MV3", "23", "22", "Broadcast Audio", "1410"], ["MV3", "23", "25", "Lighting / Service Production", "1427"], ["MV4", "24", "26", "Greenroom", "1423"]], "Hub40 In": [["Hub In", "Signal", "From", "Cable"], ["1", "Cam 1", "Camera 1 (bidirectional converter)", "1511"], ["2", "Cam 2", "Camera 2", "1512"], ["3", "Cam 3", "Camera 3 (bidirectional converter)", "1513"], ["4", "Cam 4", "Camera 4 (Teradek)", "1516"], ["5", "Cam 5", "Camera 5 (Teradek)", "1526"], ["6", "Cam 6", "Camera 6 (bidirectional converter)", "1515"], ["7", "Cam 7", "Camera 7 (Teradek)", "1527"], ["8-10", "Cam 8-10", "Converter type TBD", ""], ["11", "Confidence Monitor 1", "12x12 (Environments room to rack room)", "1420"], ["12", "Confidence Monitor 2", "12x12 (Environments room to rack room)", "1421"], ["13", "BProP Base", "Broadcast ProPresenter", "1918"], ["14", "BProP Alpha", "Broadcast ProPresenter", "1919"], ["15", "LED L", "FOH ProPresenter DeckLink", "1528"], ["16", "LED R", "FOH ProPresenter DeckLink", "1529"], ["17", "M/E 1 PGM", "Aux 1", ""], ["18", "M/E 2 PGM", "Aux 2", ""], ["19", "M/E 3 PGM", "Aux 3", ""], ["20", "M/E 4 PGM", "Aux 4", ""], ["21-24", "MV1-MV4", "Switcher multiview outputs", ""], ["25", "Lobby TVs", "Aux 20", ""], ["26-40", "Open", "", ""]], "Hub40 Out": [["Hub Out", "Signal", "To", "Cable"], ["1-10", "Cam 1-10", "Constellation SDI In 1-10", ""], ["11", "LED L", "SDI In 11", ""], ["12", "LED R", "SDI In 12", ""], ["13", "BProP Base", "SDI In 13", ""], ["14", "BProP Alpha", "SDI In 14", ""], ["15", "Confidence Monitor 1", "SDI In 15", ""], ["16", "Confidence Monitor 2", "SDI In 16", ""], ["17", "M/E 1 PGM", "Broadcast Monitor 1", "1419"], ["18", "M/E 1 PGM", "Resi encoder", "Direct patch (unnumbered)"], ["19", "Lobby TVs", "12x12 (lobby displays)", "1426"], ["20", "M/E 3 PGM", "Stage box to NovaStar (LED L)", "1415"], ["21", "M/E 4 PGM", "Stage box to NovaStar (LED R)", "1915"], ["22", "MV3", "Broadcast Audio", "1410"], ["23", "MV1", "Broadcast Multiview Display 1", "1408"], ["24", "MV2", "Broadcast Multiview Display 2", "1409"], ["25", "MV3", "Lighting / Service Production", "1427"], ["26", "MV4", "Greenroom", "1423"], ["27", "MV1", "ATEM Mini ISO 1", "Direct patch (unnumbered)"], ["28", "MV2", "ATEM Mini ISO 2", "Direct patch (unnumbered)"], ["29-40", "Open", "", ""]], "Hub12 In": [["In", "Signal", "Cable"], ["1", "M/E 1 PGM (lobby feed, from 40x40 Out 19)", "1426"], ["2", "MV3", "1427"], ["3", "Confidence Monitor 1", ""], ["4", "Confidence Monitor 2", ""], ["5", "Open", ""], ["6", "Open", ""], ["7", "Cam 5", "1812"], ["8", "Lobby SDI", "1928"], ["9", "Open", ""], ["10", "Open", ""], ["11", "FOH LED L", "1806"], ["12", "FOH LED R", "1813"]], "Hub12 Out": [["Out", "Signal", "To", "Cable"], ["1", "Service Production MV", "Service Production", "1805"], ["2", "Lighting MV", "Lighting booth", "1807"], ["3", "Confidence Monitor 1", "40x40 In 11", "1420"], ["4", "Confidence Monitor 2", "40x40 In 12", "1421"], ["5", "Cam 5", "40x40 In 5", "1526"], ["6", "Lobby SDI", "40x40 In 7", "1527"], ["7", "FOH LED L", "40x40 In 15", "1528"], ["8", "FOH LED R", "40x40 In 16", "1529"], ["9", "Lobby feed", "East Lobby", "1811"], ["10", "Lobby feed", "East 96 in", "1810"], ["11", "Lobby feed", "West 96 in", "1809"], ["12", "Lobby feed", "West Lobby", "1808"]], "Cameras": [["Cam", "Camera", "Position", "Converter", "Booth control", "Tally"], ["1", "Pocket Cinema", "Tripod, back riser, left", "Bidirectional", "Yes: Aux 5, cable 1411", "Hollyland"], ["2", "Studio Camera", "Tripod, back riser, center", "Bidirectional", "Yes: Aux 6, cable 1412", "Built-in"], ["3", "Pocket Cinema", "Tripod, back riser, right", "Bidirectional", "Yes: Aux 7, cable 1413", "Hollyland"], ["4", "Pocket Cinema", "Handheld, roving stage", "Teradek", "No: adjust at the camera", "Hollyland"], ["5", "Pocket Cinema", "Gimbal, roving room", "Teradek", "No: adjust at the camera", "Hollyland"], ["6", "Pocket Cinema", "Fixed drum cam, unmanned", "Bidirectional", "No booth control currently (Aux 10 reserved)", "Hollyland"], ["7", "Micro Studio", "Fixed pre-show, lobby, unmanned", "Teradek", "No", "Hollyland"], ["8-10", "Future", "", "TBD", "Aux 12-14 reserved", ""]], "Checklists": [["List", "Order", "Step"], ["Pre-service", "1", "Confirm your assignment with the Producer or Broadcast Director"], ["Pre-service", "2", "Panel shows no connection errors"], ["Pre-service", "3", "Rows assigned correctly: top row on M/E 1, bottom row on M/E 2"], ["Pre-service", "4", "Program is on the pre-show roll before the countdown starts"], ["Pre-service", "5", "ProPresenter sources (BProP, FOH LED L/R) are live and correct on their inputs"], ["Pre-service", "6", "No keys left on from last use on M/E 1, 3 or 4"], ["Pre-service", "7", "LED screens set: run All Screen Reset or IMAG Reset if the wall isn't where it should be"], ["Pre-service", "8", "Multiviews on"], ["Pre-service", "9", "Control room audio unmuted"], ["Pre-service", "10", "Headset on; comms check with the VD/Producer (copy both ways)"], ["Pre-service", "11", "Review the run of show: note transition-heavy moments, graphic cues and IMAG changes"], ["Shutdown", "1", "Take Program to the post-show roll"], ["Shutdown", "2", "Clear Preview and take any keys off"], ["Shutdown", "3", "Power off the multiviews"], ["Shutdown", "4", "Mute control room audio"], ["Shutdown", "5", "Gently wipe down the switcher panel without pressing or bumping any buses"], ["Shutdown", "6", "Wipe down your headset, power it off and put it on the charger"], ["Shutdown", "7", "Cover the console"], ["Shutdown", "8", "Flag any technical issues to your lead now, not next week"], ["Shutdown", "9", "Note anything worth mentioning for next time"]], "Open Items": [["Item", "Status"], ["Source shift layer (buttons 21-40): confirm Aux Stage, HyperDecks, SuperSource 1-2", "Open"], ["M/E 1 keys for lower thirds and sidebar: record once configured", "Open"], ["M/E 2 build-out: update as it finishes", "Open"], ["Exact LED keyer values live in the LCES LED Keyer Settings sheet (still being tested on the wall)", "Reference"]]};
+const COLORS={yellow:"#F2C14E",blue:"#4A90D9",purple:"#8E6CD1",teal:"#4FC3C7",dark:"#3a3a3a",black:"#151515","red label":"#E5484D",red:"#E5484D",green:"#3FB950"};
+function parseCSV(t){const rows=[];let r=[],f="",q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}else if(c=='"')q=true;else if(c==','){r.push(f);f=""}else if(c=='\n'){r.push(f);rows.push(r);r=[];f=""}else if(c!='\r')f+=c}if(f!==""||r.length){r.push(f);rows.push(r)}return rows}
+async function loadTab(name){const u=`https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&headers=1&sheet=${encodeURIComponent(name)}`;const res=await fetch(u);if(!res.ok)throw 0;const t=await res.text();if(t.trim().startsWith("<"))throw 0;return parseCSV(t).filter(r=>r.some(x=>x.trim()!==""))}
+async function loadAll(){try{const out={};await Promise.all(TABS.map(async n=>{out[n]=await loadTab(n)}));return{data:out,live:true}}catch(e){return{data:FALLBACK,live:false}}}
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function table(rows){if(!rows||!rows.length)return"";const[h,...b]=rows;return`<div class="wrap"><table><tr>${h.map(x=>`<th>${esc(x)}</th>`).join("")}</tr>${b.map(r=>`<tr>${h.map((_,i)=>`<td>${esc(r[i])}</td>`).join("")}</tr>`).join("")}</table></div>`}
+function objs(rows){const[h,...b]=rows;return b.map(r=>Object.fromEntries(h.map((k,i)=>[k,r[i]??""])))}
+function render(D,live){
+ const info=Object.fromEntries((D.Info||[]).slice(1).map(r=>[r[0],r[1]]));
+ if(!live){const lp=document.getElementById("livepill");lp.textContent="SAVED COPY";lp.classList.remove("live")}document.getElementById("updated").textContent=`Updated ${info["Last updated"]||"?"}${info["Updated by"]?" by "+info["Updated by"]:""}${live?"":" · showing saved copy (live sheet unavailable)"}`;
+ const S=[
+ ["overview","Overview",()=>{return`<h2>Overview</h2><p class="lead">How the LCES switcher and routing are set up right now. This page reads the TD System Data sheet every time it opens.</p>
+ <div class="flow"><span>Sources</span><i>→</i><span>40x40 Hub</span><i>→</i><span>Constellation</span><i>→</i><span>Aux outs</span><i>→</i><span>Hub</span><i>→</i><span>Destinations</span></div>
+ <h3>M/Es</h3>${table(D.MEs)}<h3>Jump to</h3><div class="cards">${[["panel","Panel map","Every button on the 2 M/E Advanced Panel 20"],["macros","Macros","What each macro does and how it runs"],["screens","LED screens","Which key feeds which screen"],["checklists","Checklists","Pre-service and shutdown"]].map(c=>`<div class="card" onclick="go('${c[0]}')"><b>${c[1]}</b>${c[2]}</div>`).join("")}</div>`}],
+ ["panel","Panel",()=>{const P=objs(D.Panel);const layer=l=>P.filter(p=>p.Layer.toLowerCase().startsWith(l));const grid=l=>`<div class="panel">${layer(l).filter(p=>!p.Button.includes("-")).map(p=>{const known=COLORS[(p["Cap color"]||"").toLowerCase()];const c=known||"#2c2c31";const dark=["#2c2c31","#151515","#3a3a3a","#8E6CD1","#4A90D9","#E5484D"].includes(c);return`<div class="btn${p.Source?"":" empty"}${p.Source&&!known?" unk":""}" style="background:${c};--glow:${c}99;color:${dark?"#EEE4D3":"#151515"}" data-b='${esc(JSON.stringify(p))}' onclick="pick(this)"><small>${esc(p.Button)}</small>${esc(p.Source)}</div>`}).join("")}</div>`;
+  return`<h2>Panel map</h2><p>2 M/E Advanced Panel 20. Top row runs M/E 1, bottom row runs M/E 2. Tap a button.</p><h3>Primary layer (1–20)</h3>${grid("primary")}<div class="detail" id="det">Tap a button to see its details.</div><h3>Shift layer (21–40, hold Shift)</h3>${grid("shift")}${table([D.Panel[0],...D.Panel.slice(1).filter(r=>String(r[1]).includes("-"))])}`}],
+ ["macros","Macros",()=>`<h2>Macros</h2><p>Press MACRO on a row to turn its top bus into macro buttons; hold Shift for page 2. Toggle macros turn a look on and off with the same button.</p>${table(D.Macros)}`],
+ ["keys","Keys",()=>`<h2>Keys</h2>${table(D.Keys)}`],
+ ["screens","LED screens",()=>`<h2>LED screens</h2><p>M/E 3 feeds the left half of the wall (NovaStar SDI 1) and M/E 4 the right half (SDI 2). The IMAG Source (Aux 17) normally follows Clean PGM.</p>${table(D.Screens)}`],
+ ["routing","Routing",()=>`<h2>Switcher inputs</h2>${table(D.Inputs)}<h2>Aux outputs</h2>${table(D.Aux)}<h2>Multiviews</h2>${table(D.Multiviews)}<h2>40x40 hub inputs</h2>${table(D["Hub40 In"])}<h2>40x40 hub outputs</h2>${table(D["Hub40 Out"])}<h2>12x12 inputs</h2>${table(D["Hub12 In"])}<h2>12x12 outputs</h2>${table(D["Hub12 Out"])}`],
+ ["cameras","Cameras",()=>`<h2>Cameras</h2>${table(D.Cameras)}`],
+ ["checklists","Checklists",()=>{const C=objs(D.Checklists);const lists=[...new Set(C.map(c=>c.List))];return lists.map(l=>`<h2>${esc(l)}</h2><ul class="check">${C.filter(c=>c.List===l).sort((a,b)=>a.Order-b.Order).map(c=>`<li><label><input type="checkbox"><span>${esc(c.Step)}</span></label></li>`).join("")}</ul>`).join("")}],
+ ["open","Open items",()=>`<h2>Open items</h2>${table(D["Open Items"])}`]];
+ const nav=document.getElementById("nav"),main=document.getElementById("main");
+ nav.innerHTML=S.map(s=>`<button data-k="${s[0]}">${s[1]}</button>`).join("");
+ main.innerHTML=S.map(s=>`<section id="s-${s[0]}">${s[2]()}</section>`).join("");
+ nav.onclick=e=>{if(e.target.dataset.k)go(e.target.dataset.k)};
+ go((location.hash||"#overview").slice(1));
 }
-tabButtons.forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
-document.querySelectorAll('.card[data-goto]').forEach(c=>{
-  c.addEventListener('click',()=>showView(c.dataset.goto));
-});
-
-/* ---------------- Table search filter ---------------- */
-function filterTables(viewId, query){
-  const q = query.trim().toLowerCase();
-  const rows = document.querySelectorAll('#'+viewId+' tbody tr');
-  rows.forEach(r=>{
-    const text = r.textContent.toLowerCase();
-    r.classList.toggle('hidden-row', q.length>0 && !text.includes(q));
-  });
-}
-
-/* ---------------- Panel Map data ---------------- */
-const panelPrimary = [
-  {btn:1,label:'Cam 1',color:'c-yellow',hubIn:'1',hubOut:'1',constIn:'1',cable:'1511',dest:'Live source — any M/E'},
-  {btn:2,label:'Cam 2',color:'c-yellow',hubIn:'2',hubOut:'2',constIn:'2',cable:'1512',dest:'Live source — also USK 2 source on M/E 1 (sidebar)'},
-  {btn:3,label:'Cam 3',color:'c-yellow',hubIn:'3',hubOut:'3',constIn:'3',cable:'1513',dest:'Live source — any M/E'},
-  {btn:4,label:'Cam 4',color:'c-yellow',hubIn:'4',hubOut:'4',constIn:'4',cable:'1915',dest:'Live source — camera control not yet wired'},
-  {btn:5,label:'Cam 5',color:'c-yellow',hubIn:'5',hubOut:'5',constIn:'5',cable:'1526',dest:'Live source — camera control not yet wired'},
-  {btn:6,label:'Cam 6',color:'c-yellow',hubIn:'6',hubOut:'6',constIn:'6',cable:'1515',dest:'Live source — camera control not yet wired'},
-  {btn:7,label:'Cam 7',color:'c-yellow',hubIn:'7',hubOut:'7',constIn:'7',cable:'1527',dest:'Live source — camera control not yet wired'},
-  {btn:8,label:'Cam 8',empty:true,note:'Future / TBD — converter type not yet decided'},
-  {btn:9,label:'Cam 9',empty:true,note:'Future / TBD — converter type not yet decided'},
-  {btn:10,label:'Cam 10',empty:true,note:'Future / TBD — converter type not yet decided'},
-  {btn:11,label:'LED L',color:'c-black',hubIn:'11',hubOut:'11',constIn:'11',cable:'1420',dest:'Panel labeled "FOH ProP L" (LED L input)'},
-  {btn:12,label:'LED R',color:'c-black',hubIn:'12',hubOut:'12',constIn:'12',cable:'1421',dest:'Panel labeled "FOH ProP R" (LED R input)'},
-  {btn:13,label:'BProP Alpha',color:'c-blue',hubIn:'14',hubOut:'14',constIn:'14',cable:'1919',dest:'Used in USK 1, USK 3, USK 4, and DSK 1 on M/E 1'},
-  {btn:14,label:'Black',color:'c-purple',hubIn:'—',hubOut:'—',constIn:'—',dest:'Internal black source'},
-  {btn:15,label:'Media Player 1',color:'c-teal',hubIn:'—',hubOut:'—',constIn:'—',dest:'Source for DSK 2'},
-  {btn:16,label:'Media Player 2',color:'c-teal',hubIn:'—',hubOut:'—',constIn:'—',dest:'Source for DSK 3'},
-  {btn:17,label:'Media Player 3',color:'c-teal',hubIn:'—',hubOut:'—',constIn:'—',dest:'Source for DSK 4'},
-  {btn:18,label:'Color Bars',color:'c-purple',hubIn:'—',hubOut:'—',constIn:'—',dest:'Internal test source'},
-  {btn:19,label:'Broadcast PGM',color:'c-blue',hubIn:'Bypasses Hub',hubOut:'\u2014',constIn:'17',dest:'Direct loop on Constellation (Aux Out 15 \u2192 SDI In 17) \u2014 does not pass through the Hub'},
-  {btn:20,label:'Clean Feed 1',color:'c-blue',hubIn:'Bypasses Hub',hubOut:'\u2014',constIn:'18',dest:'Direct loop on Constellation (Aux Out 16 \u2192 SDI In 18) \u2014 does not pass through the Hub'},
-];
-const panelShift = [
-  {btn:21,label:'Aux Stage',color:'c-tbd',hubIn:'Bypasses Hub',hubOut:'—',constIn:'20',cable:'1516',dest:'Temporary test line — laptop at the front of the stage. Cap color not yet recorded.'},
-  {btn:22,label:'Hyperdeck 1',color:'c-tbd',hubIn:'Bypasses Hub',hubOut:'—',constIn:'21',dest:'Hyperdeck 1 playback. Aux 18 (Clean Feed 1) sends to it. Cap color not yet recorded.'},
-  {btn:23,label:'Hyperdeck 2',color:'c-tbd',hubIn:'Bypasses Hub',hubOut:'—',constIn:'22',dest:'Hyperdeck 2 playback. Aux 19 (Broadcast PGM) sends to it. Cap color not yet recorded.'},
-  {btn:24,label:'SuperSource 1',color:'c-teal',hubIn:'—',hubOut:'—',constIn:'—',dest:'Not yet documented in routing'},
-  {btn:25,label:'SuperSource 2',color:'c-teal',hubIn:'—',hubOut:'—',constIn:'—',dest:'Not yet documented in routing'},
-];
-for(let i=26;i<=40;i++){ panelShift.push({btn:i,label:'—',empty:true,note:'Unassigned / unknown as of this document'}); }
-
-function buildPanelGrid(containerId, data){
-  const grid = document.getElementById(containerId);
-  data.forEach(item=>{
-    const div = document.createElement('div');
-    div.className = 'pbtn ' + (item.empty ? 'empty' : item.color);
-    div.textContent = item.btn;
-    div.title = item.label;
-    div.addEventListener('click', ()=>selectPanelButton(item));
-    grid.appendChild(div);
-  });
-}
-buildPanelGrid('panel-grid', panelPrimary);
-buildPanelGrid('panel-grid-shift', panelShift);
-
-function selectPanelButton(item){
-  document.querySelectorAll('.pbtn').forEach(b=>b.classList.remove('selected'));
-  const allBtns = [...document.querySelectorAll('#panel-grid .pbtn'), ...document.querySelectorAll('#panel-grid-shift .pbtn')];
-  allBtns[item.btn-1] && allBtns.find(b=>b.textContent==String(item.btn) )?.classList.add('selected');
-
-  const el = document.getElementById('panel-detail');
-  if(item.empty){
-    el.innerHTML = `<h4>Button ${item.btn}</h4><span class="tag">UNASSIGNED</span><p class="detail-empty">${item.note}</p>`;
-    return;
-  }
-  el.innerHTML = `
-    <h4>${item.label}</h4>
-    <span class="tag">Button ${item.btn}</span>
-    <div class="detail-row"><span>Hub In</span><span>${item.hubIn}</span></div>
-    <div class="detail-row"><span>Hub Out</span><span>${item.hubOut}</span></div>
-    <div class="detail-row"><span>Constellation In</span><span>${item.constIn}</span></div>
-    ${item.cable ? `<div class="detail-row"><span>Cable</span><span>${item.cable}</span></div>` : ''}
-    <div class="detail-row"><span>Notes</span><span style="text-align:right;max-width:180px;">${item.dest}</span></div>
-  `;
-}
-
-/* ---------------- Macro simulator data ---------------- */
-const macros = [
-  {id:1,name:'IMAG',type:'Single-press (toggle)',steps:['Fades up M/E 3 USK 1 + M/E 4 USK 1 — brings up IMAG Source (SDI In 19) centered across both LED wall halves','Fades IMAG back off']},
-  {id:2,name:'Lower Third In',type:'Single-press',steps:['Turns on M/E 1 USK 1 — lower third pushes up from bottom']},
-  {id:3,name:'Lower Third Out',type:'Single-press',steps:["Pushes lower third graphic out, drops M/E 1 USK 1"]},
-  {id:4,name:'Sidebar In',type:'Step sequence',steps:['Turns on M/E 1 USK 2 + USK 3','Brings Cam 2 up','Slides Cam 2 over + pushes in sidebar graphic']},
-  {id:5,name:'Sidebar Out',type:'Step sequence',steps:['Cam 2 slides back to full screen + sidebar pushes out simultaneously, drops keys',"Cuts from Cam 2 to whatever's live on Broadcast PGM"]},
-  {id:6,name:'Lower Third Fade',type:'Single-press (toggle)',steps:['Fades up M/E 1 USK 4 — luma key lower third (separate look from Macro 2/3\'s slide-up version)','Fades USK 4 back off']},
-];
-
-const macroListEl = document.getElementById('macro-list');
-macros.forEach(m=>{
-  const div = document.createElement('div');
-  div.className = 'macro-pick';
-  div.id = 'macro-pick-'+m.id;
-  div.innerHTML = `<div class="macro-pick-left"><span class="num">${m.id}</span><span>${m.name}</span></div><span class="macro-pick-type">${m.type}</span>`;
-  div.addEventListener('click', ()=>loadMacro(m.id));
-  macroListEl.appendChild(div);
-});
-
-let currentMacro = null;
-let revealedCount = 0;
-
-function loadMacro(id){
-  currentMacro = macros.find(m=>m.id===id);
-  revealedCount = 0;
-  document.querySelectorAll('.macro-pick').forEach(p=>p.classList.remove('active'));
-  document.getElementById('macro-pick-'+id).classList.add('active');
-  renderSim();
-}
-
-function renderSim(){
-  const m = currentMacro;
-  const panel = document.getElementById('sim-panel');
-  if(!m){
-    panel.innerHTML = `<p class="desc">Select a macro above to step through it.</p>`;
-    return;
-  }
-  const isMulti = m.steps.length > 1;
-  const stepsHtml = m.steps.map((s,i)=>`
-    <div class="sim-step ${i<revealedCount ? 'revealed':''}">
-      <div class="step-num">${i+1}</div>
-      <div class="step-text">${i<revealedCount ? s : (isMulti ? 'Press ' + (i+1) + ' — not yet pressed' : 'Not yet pressed')}</div>
-    </div>
-  `).join('');
-  const done = revealedCount >= m.steps.length;
-  const btnLabel = revealedCount===0 ? 'Press Macro ' + m.id : (done ? 'Sequence Complete' : 'Press Again (Step ' + (revealedCount+1) + ')');
-  panel.innerHTML = `
-    <h4>Macro ${m.id} — ${m.name}</h4>
-    <p class="desc">${m.type}${isMulti ? ' — ' + m.steps.length + ' presses' : ''}</p>
-    <div class="sim-steps">${stepsHtml}</div>
-    <div class="sim-controls">
-      <button class="sim-btn ${!done && revealedCount>0 ? 'flash':''}" id="sim-press" ${done?'disabled':''}>${btnLabel}</button>
-      <button class="sim-reset" id="sim-reset">Reset</button>
-    </div>
-  `;
-  document.getElementById('sim-press').addEventListener('click', ()=>{
-    if(revealedCount < m.steps.length){ revealedCount++; renderSim(); }
-  });
-  document.getElementById('sim-reset').addEventListener('click', ()=>{
-    revealedCount = 0; renderSim();
-  });
-}
-renderSim();
-
-/* ---------------- Reference Guide accordion ---------------- */
-const guideSections = [
-  {
-    title:'1. System Overview',
-    body:`
-      <h5>Why this setup exists</h5>
-      <p>Running a modern broadcast/IMAG production means the same camera and content feeds need to go multiple places at once — out to the broadcast stream, onto the LED walls, into confidence monitors, and into multiviews for operators to watch everything at once. Rather than wiring each source directly to each destination, this system uses a routing hub as a central patch bay and a switcher to do all the creative decision-making — cuts, keys, transitions — before sending finished feeds back out to wherever they need to go.</p>
-      <h5>The three-layer signal path</h5>
-      <ul>
-        <li><b>Sources → VideoHub (Blackmagic 40x40):</b> Every camera, graphics feed (BProP), LED input, and confidence monitor lands here first — a giant patch panel that doesn't make creative decisions, it just routes signals.</li>
-        <li><b>VideoHub → Constellation (ATEM 4 M/E):</b> The Hub sends all sources into the Constellation switcher, where the actual production happens — camera cuts, keys, graphics, and the four M/E buses that build the final looks.</li>
-        <li><b>Constellation → Hub → Destinations:</b> Once the switcher has built the final program feeds, those outputs go back through the Hub one more time to reach their final destinations.</li>
-      </ul>
-      <p>This "out and back through the Hub" pattern means every signal — raw or processed — is available at the same central patch point, so a new source or destination can be added without rewiring the whole system.</p>
-    `
-  },
-  {
-    title:'2. Signal Flow Deep Dive',
-    body:`
-      <h5>Following a camera from lens to air</h5>
-      <p>Take Cam 1 as an example: it hits Hub In 1, routes out Hub Out 1 into Constellation SDI In 1, and becomes a live source on the panel (Button 1, yellow). If it's cut to Broadcast PGM, that feed leaves on Aux Out 1, back into Hub In 17, and the Hub sends it to the Broadcast Monitor (Hub Out 17) and the Resi Encoder (Hub Out 18) at the same time — one path in, one path back through the Hub, then it fans out to as many destinations as needed.</p>
-      <h5>A note on "Aux outputs"</h5>
-      <p>Every output on the ATEM is technically called an Aux output, whether it carries a program feed, a camera control signal, or a loop-back. That's why the Signal Flow tab lists all of them in one Outputs table, each with every destination it feeds. The four multiviews are the exception — they have their own dedicated outputs and don't use the 24 Aux slots.</p>
-      <h5>The Lobby TV feed</h5>
-      <p>The Lobby TVs have their own dedicated output, Aux 20, which goes into Hub In 25 and out Hub Out 19 to the Environments room. There a 12x12 distributes that single feed to four displays. Aux 20 normally follows M/E 1 PGM, but because it's its own output, it can be switched from the panel to show something different from the broadcast.</p>
-      <h5>Signals that bypass the Hub</h5>
-      <p>Some signals go from a Constellation output straight back into a Constellation input, or arrive from outside without passing through the Hub:</p>
-      <ul>
-        <li><b>Broadcast PGM, Clean Feed 1, and IMAG Source</b> (Aux 15, 16, 17 → SDI In 17, 18, 19): dedicated loop-backs that let the switcher use its own outputs as live sources, so the TD can see on the panel exactly what's leaving the building, and tell whether a problem is happening before or after the switcher.</li>
-        <li><b>Aux Stage</b> (SDI In 20, panel button 21): comes straight from the front of the stage on cable 1516, currently a temporary test line for running a laptop.</li>
-        <li><b>Hyperdecks</b> (SDI In 21 and 22, panel buttons 22 and 23): Aux 18 sends Clean Feed 1 to Hyperdeck 1, and Aux 19 sends Broadcast PGM to Hyperdeck 2.</li>
-      </ul>
-      <h5>Why multiviews are separate</h5>
-      <p>MV1–MV4 come off dedicated physical outputs, not the 24-slot Aux bus. That keeps 4 always-on feeds from permanently consuming Aux slots, and guarantees they're always live regardless of what an operator assigns elsewhere. Multiviews aren't only for operator monitoring: MV3 also feeds Broadcast Audio and Lighting / Service Production, and MV4 feeds the Greenroom.</p>
-    `
-  },
-  {
-    title:'3. Understanding the M/E Structure',
-    body:`
-      <h5>M/E 1 — the "final" layer</h5>
-      <p>M/E 1 is where the actual broadcast program gets built — all audience-facing graphics live here, because M/E 1's output (Broadcast PGM) is the feed that leaves the building as the final broadcast product.</p>
-      <h5>M/E 3 &amp; M/E 4 — the LED walls</h5>
-      <ul>
-        <li><b>USK 1 — matched pair:</b> Both keys pull from the same source, IMAG Source (Constellation SDI In 19), and trigger together via Macro 1 (IMAG), creating one continuous centered image across both halves.</li>
-        <li><b>USK 2 — independent:</b> Each side's manual PIP box can hold a different feed in a different position, since it isn't tied to IMAG Source or the other LED half.</li>
-      </ul>
-      <h5>IMAG Source — one feed, both halves</h5>
-      <p>IMAG Source is Aux 17, looped directly back into SDI In 19. Because both LED walls key from that one input, the two halves can never drift out of sync. To change what IMAG shows, you don't touch M/E 3 or M/E 4 — you change what Aux 17 is showing from the panel, and both halves follow instantly.</p>
-      <h5>M/E 2 — reclaimed</h5>
-      <p>M/E 2 used to act as a shared content bus for the LED walls. It has since been reclaimed and is currently unassigned. It no longer feeds M/E 3 or M/E 4, and its program output isn't sent to any destination.</p>
-    `
-  },
-  {
-    title:'4. Keyer Logic',
-    body:`
-      <h5>DVE vs. Luma Key</h5>
-      <p><b>DVE</b> treats the source as a re-sizable, movable box — the transparency is defined by the box edges, not the picture content, which is why it's used anywhere something needs to slide or resize. <b>Luma key</b> reads brightness to decide what's transparent, which is how a graphic gets real, non-rectangular edges rather than sitting in a hard-edged box.</p>
-      <h5>Why each was chosen on M/E 1</h5>
-      <ul>
-        <li><b>USK 1 (DVE):</b> Lower third slides up as a rectangular panel — tied to Macro 2/3.</li>
-        <li><b>USK 2 (DVE):</b> Sidebar camera slides over to make room.</li>
-        <li><b>USK 3 (DVE):</b> Sidebar graphic slides in, in sync with USK 2.</li>
-        <li><b>USK 4 (Luma):</b> A second, separate lower-third look that fades in based on brightness — a softer, distinct look from USK 1's slide-up version, tied to Macro 6.</li>
-      </ul>
-      <h5>How the keys stack on M/E 1</h5>
-      <p>The base layer is whatever's on Program. USK 2 &amp; 3 move together via Macro 4 for the sidebar look. USK 1 and USK 4 are two independent lower-third looks that can be used depending on which style fits the moment. DSKs 1–4 sit downstream of all of this, layered on top of everything else.</p>
-    `
-  },
-  {
-    title:'5. Macro Behavior & Troubleshooting',
-    body:`
-      <h5>Why step-sequence macros exist</h5>
-      <p>Some looks involve multiple ordered actions. Doing that as separate manual presses in the right order under live production pressure invites mistakes. Step-sequence macros collapse the whole sequence into one button, pressed multiple times in order — the system handles timing internally.</p>
-      <h5>The flash-ready cue</h5>
-      <p>When a step-sequence macro is running, the button flashes to signal it's ready for the next press. Wait for the flash before pressing again — pressing early can interrupt the sequence. If a move looks like it "didn't do anything," check whether the button is flashing before assuming the press failed.</p>
-      <h5>Toggle macros</h5>
-      <p>Macro 1 (IMAG) and Macro 6 (Lower Third Fade) are toggles: the first press fades the look up, the second press fades it off. There's no separate "off" button.</p>
-      <h5>Common troubleshooting checkpoints</h5>
-      <table><thead><tr><th>Symptom</th><th>Likely Checkpoint</th></tr></thead><tbody>
-        <tr><td>Lower third doesn't appear</td><td>Confirm Macro 2 (USK 1 slide) or Macro 6 (USK 4 fade) was triggered, and that BProP is outputting on Alpha/Base</td></tr>
-        <tr><td>Sidebar sequence looks "stuck"</td><td>Check if the macro button is flashing — wait for it rather than re-pressing</td></tr>
-        <tr><td>Sidebar camera doesn't slide over</td><td>Confirm Cam 2 is the live source feeding USK 2</td></tr>
-        <tr><td>IMAG not appearing on LED walls</td><td>Confirm Macro 1 was pressed (fade up) and that Aux 17 (IMAG Source) is showing the feed you expect</td></tr>
-        <tr><td>IMAG shows the wrong content</td><td>Change what Aux 17 (IMAG Source) is set to from the panel — both LED halves follow it</td></tr>
-        <tr><td>IMAG stuck on / won't clear</td><td>Macro 1 is a toggle — press it again to fade off rather than looking for a separate "off" button</td></tr>
-        <tr><td>One LED wall half is blank</td><td>M/E 3 and M/E 4 key independently even though Macro 1 triggers both — check that specific M/E's USK 1 status directly</td></tr>
-        <tr><td>PIP box not showing</td><td>Confirm USK 2 is on and a live source has been manually selected</td></tr>
-        <tr><td>Lobby TVs not matching Broadcast</td><td>Aux 20 can be switched independently of M/E 1 PGM — check what it's currently set to</td></tr>
-      </tbody></table>
-    `
-  },
-  {
-    title:'6. Camera Control Notes',
-    body:`
-      <p>Camera control is documented for Cams 1–3 (Aux Out 5/6/7, control cables 1411/1412/1413), so their picture can be adjusted from the control room without touching the camera. For Cams 4–10, control cabling isn't documented yet — until a camera's control path is confirmed, assume any adjustment has to happen at the camera itself.</p>
-      <p>Control capability depends on converter hardware: bidirectional converters can pass control through, while others (like the Teradek-fed cameras) may need a different solution, and Cams 8–10 don't have a converter type decided yet.</p>
-      <p>For a live troubleshooting call: if a camera's picture looks off, the fix depends on whether that camera has a confirmed control path. If it does, correct it from the control room. If not, communicate with whoever's physically at that camera.</p>
-    `
-  },
-  {
-    title:'7. Spare Capacity & Growth',
-    body:`
-      <p>Hub: 15 spare inputs (26–40, since 25 is now the Lobby TV feed) and 13 spare outputs (29–40; 27 is occupied by MV4). Constellation: 18 spare SDI inputs (23–40) and 4 spare Aux outputs (21–24). Panel: buttons 8–10 reserved for Cams 8–10, buttons 26–40 currently unassigned.</p>
-      <p>Not every open slot is automatically usable — a camera also needs physical cabling and a compatible converter first. When Cams 4–10 come online, expect updates to the Hub map, Constellation map, camera control table, and panel map all at once, since one new camera touches all four.</p>
-    `
-  },
-];
-
-const accEl = document.getElementById('accordion');
-guideSections.forEach((s,i)=>{
-  const item = document.createElement('div');
-  item.className = 'acc-item' + (i===0 ? ' open' : '');
-  item.innerHTML = `
-    <div class="acc-head"><span>${s.title}</span><span class="chev">▶</span></div>
-    <div class="acc-body">${s.body}</div>
-  `;
-  item.querySelector('.acc-head').addEventListener('click', ()=>{
-    item.classList.toggle('open');
-  });
-  accEl.appendChild(item);
-});
-</script>
-</body>
-</html>
+function go(k){document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id==="s-"+k));document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.k===k));if(!document.querySelector("section.on")){go("overview");return}history.replaceState(null,"","#"+k);window.scrollTo(0,0)}
+function pick(el){document.querySelectorAll(".btn.sel").forEach(b=>b.classList.remove("sel"));el.classList.add("sel");const p=JSON.parse(el.dataset.b);document.getElementById("det").innerHTML=`<b>Button ${esc(p.Button)}</b> · ${esc(p.Source||"Empty")}${p["Cap color"]?" · "+esc(p["Cap color"]):""}${p.Notes?"<br>"+esc(p.Notes):""}`}
+loadAll().then(r=>render(r.data,r.live));
+</script></body></html>
